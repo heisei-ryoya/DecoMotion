@@ -24,7 +24,7 @@ DecoMotionは、平成のデコ文化に着想を得た動的ステッカーの�
 - 形状変化を用いたステッカーの試作
 
 ## Exhibition
-- KMD Forum 2026 — Prototype Exhibition
+- KMD Forum 2026 — Prototype Exhibition https://forum.kmd.keio.ac.jp/
 
 ## Research Status
 Work in Progress
@@ -32,5 +32,5 @@ Work in Progress
 ## Author
 Ryoya Hosonuma
 
-Keio University Graduate School of Media Design  
-Future Crafts
+Keio University Graduate School of Media Design  https://www.kmd.keio.ac.jp/ja/
+Future Crafts https://futurecrafts.kmd.keio.ac.jp/
