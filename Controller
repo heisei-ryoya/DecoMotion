@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecoMotion ★ ぷくぷく動作コントローラ</title>
+<style>
+:root{--ink:#5d234b;--dark:#8a235c;--pink:#ff6fae;--purple:#a666ce;--blue:#a9e1f2;--line:#d997bf;--shadow:#c874a64d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;background:radial-gradient(circle,#fffdfd 0 2px,transparent 2.5px) 0 0/21px 21px,linear-gradient(130deg,#ffdbed,#e9dcfa 57%,#d8f3fa);min-height:100vh}button,select,input{font:inherit}button{cursor:pointer;color:var(--ink);border:1px solid #c682b2;border-radius:12px;background:linear-gradient(#fff 0%,#fff1f8 44%,#f8cce4 47%,#f4b8d7 100%);box-shadow:inset 0 1px white,0 3px 0 #b96f9b,0 5px 12px #a83a6b19;padding:10px 12px;font-weight:700;transition:transform .12s}button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 4px #a5497c55}button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #654cd5;outline-offset:3px}main{max-width:1100px;margin:auto;padding:26px 20px 40px}.chrome{border:2px solid #b56da4;border-radius:26px;background:#fff7fc;box-shadow:0 6px 0 #d397c8,0 20px 55px #7b3d7b25;overflow:hidden}.titlebar{padding:10px 17px;background:linear-gradient(#fce9fb,#efabdc 54%,#de8ac9);border-bottom:1px solid #b56da4;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}.titlebar span:first-child{letter-spacing:.12em}.window-buttons{display:flex;gap:6px}.window-buttons i{width:13px;height:13px;border:1px solid #a76a9e;border-radius:4px;background:linear-gradient(#fff,#efadd5)}header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 26px;background:linear-gradient(135deg,#fff 15%,#ffe4f4 65%,#edd6fa);border-bottom:1px dashed #dea2cb}h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,6vw,59px);font-style:italic;text-shadow:0 2px white,0 4px #ca78ac;letter-spacing:-.06em;color:#a72972}.tagline{font-size:13px;letter-spacing:.08em;margin:8px 0 0}.gem{font-size:52px;line-height:1;color:#f85da3;text-shadow:0 2px #b92f72,0 0 15px #fff;transform:rotate(12deg)}.connectbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:14px 22px;background:#fff;border-bottom:1px solid #edc3df}.lamp{display:inline-block;width:10px;height:10px;background:#999;border-radius:50%;box-shadow:0 0 0 3px #eee}.lamp.connected{background:#73b665;box-shadow:0 0 0 3px #dfefdc}.status{font-weight:bold;font-size:13px;margin-right:auto;display:flex;gap:8px;align-items:center}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:18px;padding:20px}.panel{background:#fff;border:1px solid #d9a0c4;border-radius:16px;box-shadow:0 3px 8px #c477a512;overflow:hidden}.panel h2{font-size:15px;margin:0;padding:10px 14px;color:#7d2a64;background:linear-gradient(white,#fde4f4);border-bottom:1px solid #e8bfdb}.inner{padding:16px}.screen{background:repeating-linear-gradient(0deg,#ffeff900 0 3px,#fff6 4px 5px),radial-gradient(ellipse at center,#fff4fb,#e4c7ee);border:2px inset #b989b7;border-radius:12px;min-height:230px;display:grid;place-items:center;position:relative;overflow:hidden}.screen-top,.screen-bottom{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;font:11px ui-monospace,monospace;color:#805180}.screen-top{top:10px}.screen-bottom{bottom:10px}.heart-wrap{position:relative;width:116px;height:115px;display:grid;place-items:center;transform:translateY(8px);transition:transform 120ms ease}.heart-wrap.pulse{transform:translateY(-13px) scale(1.05)}.heart{width:73px;height:73px;transform:rotate(-45deg);background:linear-gradient(135deg,#ffbbdb,#fc72af 42%,#de388d);border-radius:10px;position:relative;box-shadow:-3px 4px 0 #b53b7c,0 8px 24px #a93c8650}.heart:before,.heart:after{content:"";position:absolute;width:73px;height:73px;background:inherit;border-radius:50%}.heart:before{top:-35px;left:0}.heart:after{left:35px;top:0}.shine{position:absolute;top:9px;left:21px;color:white;font-size:29px;text-shadow:0 0 7px #fff;z-index:1}.spark{position:absolute;color:#fff;text-shadow:0 0 4px #bb65a4;font-size:24px}.spark.s1{left:16%;top:31%}.spark.s2{right:16%;bottom:23%}.caption{font-size:12px;color:#785a74;line-height:1.6;margin:10px 0 0}.monitor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tile{padding:9px;border:1px solid #e3c3da;border-radius:9px;background:#fff8fc;min-width:0}.tile small{font-size:11px;color:#89647e}.tile strong{display:block;font-size:16px;margin-top:3px;overflow-wrap:anywhere}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.mode{text-align:left;display:flex;gap:10px;align-items:center;min-height:70px;padding:10px;background:linear-gradient(#fff,#fdf0f9);box-shadow:0 2px #d5a3c5}.mode[aria-pressed=true]{background:linear-gradient(#fff1f9,#ffc4e3);border:2px solid #dd529e;padding:9px;box-shadow:0 2px #d65b9f,inset 0 0 0 2px #fff9}.mode .em{font-size:23px;width:31px;text-align:center}.mode strong,.mode small{display:block}.mode small{font-weight:400;font-size:11px;margin-top:3px;color:#79516d}.settings{display:flex;gap:12px;align-items:center;margin:18px 0 12px;flex-wrap:wrap}.settings label{font-size:13px;font-weight:bold}.settings select{padding:8px 12px;background:#fff8fc;border:1px solid #cb90b6;border-radius:8px;color:var(--ink)}.actions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:9px}.go{background:linear-gradient(#ffc4e7,#ff78ba 49%,#ed549b 50%,#e74491);color:#fff;text-shadow:0 1px #a62960;border-color:#bf447f}.stop{background:linear-gradient(#fff0f4,#ffd4df);color:#9c254c;border-color:#d889a5}.note{background:#fff7e9;border:1px solid #e8c7a0;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;color:#6a492e;margin-top:14px}.diagnostic{grid-column:1/-1}.diagnostic summary{font-size:13px;cursor:pointer;padding:14px;font-weight:bold;border-bottom:1px solid #f1d6e7}.diaggrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.log{height:160px;overflow:auto;background:#302036;color:#f7e4fb;border-radius:8px;padding:10px;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field input[type=text]{min-width:0;flex:1 1 160px;padding:9px;border:1px solid #d6b2cc;border-radius:8px;color:var(--ink)}.field label{font-size:12px}.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.6;margin:10px 0}.check input{margin-top:3px;accent-color:#c93a8e}.message{padding:10px 14px;margin:0 20px 18px;background:#f8f1fc;border:1px solid #e4c8f3;border-radius:10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.message.error{background:#fff2f2;border-color:#e9b1b4;color:#9b3140}footer{text-align:center;font-size:11px;color:#89577e;padding:12px}.muted{color:#89647e;font-size:12px}#clock{font-variant-numeric:tabular-nums}@media(max-width:760px){main{padding:12px 9px 25px}.layout{grid-template-columns:1fr;padding:12px;gap:12px}.diagnostic{grid-column:auto}.diaggrid{grid-template-columns:1fr}header{padding:18px}.connectbar{padding:12px}.status{width:100%}.actions{grid-template-columns:1fr 1fr}.actions .go{grid-column:1/-1}.message{margin:0 12px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="chrome">
+<div class="titlebar"><span>DECOMOTION.EXE ✦ ぷくぷくラボ</span><div class="window-buttons" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<header><div><h1>DecoMotion<span style="font-size:.42em;letter-spacing:0"> ♡</span></h1><p class="tagline">動くシールを、今日の気分に。</p></div><div class="gem" aria-hidden="true">✧</div></header>
+<div class="connectbar">
+<div class="status"><span class="lamp" id="lamp"></span><span id="linkText">未接続</span></div>
+<button id="connect">BLE 接続</button><button id="disconnect" disabled>切断</button><button id="checkFw" disabled>通信確認</button>
+</div>
+<div class="layout">
+<section class="panel">
+<h2>♥ 動作モニター</h2>
+<div class="inner">
+<div class="screen">
+<div class="screen-top"><span>DECO LCD</span><span id="screenState">STANDBY</span></div>
+<span class="spark s1" aria-hidden="true">✧</span><span class="spark s2" aria-hidden="true">✦</span>
+<div class="heart-wrap" id="heart"><div class="heart"></div><span class="shine">✧</span></div>
+<div class="screen-bottom"><span>♪ MOTION</span><span id="patternDisplay">HEARTBEAT</span></div>
+</div>
+<p class="caption">画面のハートは動作イメージです。実機の変位や温度を測定するものではありません。</p>
+<div class="monitor">
+<div class="tile"><small>ファームウェア</small><strong id="fwStatus">未確認</strong></div>
+<div class="tile"><small>動作状態</small><strong id="runStatus">停止</strong></div>
+<div class="tile"><small>設定した時間の残り</small><strong id="clock">--:--</strong></div>
+<div class="tile"><small>実機応答</small><strong id="ack">—</strong></div>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>✦ モーションを選ぶ</h2>
+<div class="inner">
+<div class="modes" id="modes">
+<button class="mode" data-m="0" aria-pressed="true"><span class="em">♡</span><span><strong>鼓動</strong><small>トクン、トクン</small></span></button>
+<button class="mode" data-m="1" aria-pressed="false"><span class="em">☁</span><span><strong>ゆったり</strong><small>間隔の長いパルス</small></span></button>
+<button class="mode" data-m="2" aria-pressed="false"><span class="em">✦</span><span><strong>わくわく</strong><small>小刻みな3連</small></span></button>
+<button class="mode" data-m="3" aria-pressed="false"><span class="em">♫</span><span><strong>リズム</strong><small>長短の変化</small></span></button>
+<button class="mode" data-m="4" aria-pressed="false"><span class="em">✉</span><span><strong>呼びかけ</strong><small>間を置いて2連</small></span></button>
+<button class="mode" data-m="5" aria-pressed="false"><span class="em">☆</span><span><strong>単発</strong><small>一度だけパタッ</small></span></button>
+</div>
+<div class="settings"><label for="duration">反復セッション</label><select id="duration"><option value="15">15秒（初回）</option><option value="60">1分</option><option value="180">3分</option><option value="300">5分</option><option value="600">10分</option></select></div>
+<label class="check"><input type="checkbox" id="safe">駆動回路・コイルの定格と配線を確認しました。発熱を監視しながら試します。</label>
+<div class="actions">
+<button id="start" class="go" disabled>▶ 実機スタート</button>
+<button id="stop" class="stop" disabled>■ 停止</button>
+<button id="preview">画面プレビュー</button>
+</div>
+<div class="note"><b>電磁コイル保護のための試験設定</b><br>駆動は短いパルスのみ。新スケッチでは約6秒の動作区間と20秒の休止を交互に行います。初回は短時間で確認してください。連続通電・無人運転はしないでください。</div>
+</div>
+</section>
+<details class="panel diagnostic" open>
+<summary>通信ログ・旧ファームウェア診断</summary>
+<div class="diaggrid">
+<div><pre id="log" class="log" aria-live="polite"></pre><p class="caption">TX = 書き込み成功／RX = 実機からの応答。TXだけでは物理的な駆動に成功したとは限りません。</p></div>
+<div>
+<p class="caption" style="margin-top:0">従来のArduinoスケッチを使う場合、実装済みのコマンドだけを手動送信できます。新しいモーション操作は付属のDM2スケッチ専用です。</p>
+<div class="field" style="margin-top:9px"><input type="text" id="manual" placeholder="旧スケッチのコマンド" maxlength="80" autocomplete="off"><button id="sendManual" disabled>送信</button></div>
+<label class="check"><input type="checkbox" id="newline">末尾に改行（旧HTMLと同じ形式）</label>
+<div class="field"><button id="read" disabled>応答を読む</button><button id="clearLog">ログを消去</button></div>
+<p class="caption">旧スケッチの停止方法を確認してから送信してください。動かないときはUSB給電で先に検証し、GPIO直結はしないでください。</p>
+</div>
+</div>
+</details>
+</div>
+<p class="message" id="message" role="status">Chromeで開き、BLE接続からFlatFlap用XIAOを選択してください。プレビューは接続不要です。</p>
+</div>
+<footer>DecoMotion / Future Crafts — BLE prototype controller</footer>
+</main>
+<script>
+"use strict";
+const SERVICE="12345678-1234-1234-1234-1234567890ab", UUID="abcdefab-1234-1234-1234-abcdefabcdef";
+const $=id=>document.getElementById(id);
+const labels=["HEARTBEAT","SLOW PULSE","EXCITEMENT","RHYTHM","KNOCK","ONE SHOT"];
+const gaps=[[500,1250],[2200],[500,500,1800],[500,850,500,1700],[800,2300],[1000]];
+let device=null,ch=null,dm2=false,connecting=false,writing=false,mode=0,session=null,pinging=false,previewToken=0,previewing=false,visualTimer=null,handshakeTimer=null;
+function log(t){const node=$("log"); const line=new Date().toLocaleTimeString("ja-JP")+"  "+t; node.textContent=(node.textContent+"\n"+line).trim().split("\n").slice(-100).join("\n");node.scrollTop=node.scrollHeight;}
+function message(t,error=false){$("message").textContent=t;$("message").classList.toggle("error",error);}
+function ready(){return !!(ch&&device?.gatt?.connected)}
+function refresh(){const r=ready();$("connect").disabled=connecting||r;$("disconnect").disabled=!r;$("checkFw").disabled=!r||writing||!!session;$("start").disabled=!r||!dm2||!$("safe").checked||writing||!!session;$("stop").disabled=!r&&!previewing;$("sendManual").disabled=!r||writing||!!session||!$("safe").checked;$("read").disabled=!r||writing||!ch?.properties.read;$("duration").disabled=!!session;document.querySelectorAll(".mode").forEach(b=>b.disabled=!!session);$("lamp").classList.toggle("connected",r);$("linkText").textContent=r?"接続中: "+(device.name||"BLE device"):connecting?"接続処理中…":"未接続";$("fwStatus").textContent=dm2?"DM2 対応":r?"未確認（旧版可）":"未確認";}
+function runStatus(t,screen=t){$("runStatus").textContent=t;$("screenState").textContent=screen;}
+async function tx(s,addLine=false){if(!ready())throw Error("BLE未接続");if(writing)throw Error("別の書き込み処理中");const target=ch;writing=true;refresh();try{const bytes=new TextEncoder().encode(s+(addLine?"\n":""));if(target.properties.write&&typeof target.writeValueWithResponse==="function")await target.writeValueWithResponse(bytes);else if(target.properties.writeWithoutResponse&&typeof target.writeValueWithoutResponse==="function")await target.writeValueWithoutResponse(bytes);else if(typeof target.writeValue==="function"&&(target.properties.write||target.properties.writeWithoutResponse))await target.writeValue(bytes);else throw Error("このCharacteristicは書き込み不可");if(s!=="PING")log("TX "+s+(addLine?" [LF]":""));}finally{writing=false;refresh();}}
+function stopVisual(){previewToken++;previewing=false;clearTimeout(visualTimer);$("heart").classList.remove("pulse");refresh();}
+function pulseVisual(){ $("heart").classList.add("pulse");setTimeout(()=>$("heart").classList.remove("pulse"),120); }
+function visualLoop(m,continuous=true){stopVisual();previewing=true;refresh();const token=previewToken;let index=0;function step(){if(token!==previewToken)return;pulseVisual();if(!continuous||m===5){visualTimer=setTimeout(()=>{if(token===previewToken){stopVisual();if(!session) runStatus("停止","STANDBY");}},200);return;}visualTimer=setTimeout(step,gaps[m][index++%gaps[m].length]+60);}step();}
+function clearSession(){if(session){clearInterval(session.timer);clearTimeout(session.startTimeout);session=null;}pinging=false;stopVisual();$("clock").textContent="--:--";refresh();}
+function received(event){const v=event.target?.value||event;const t=new TextDecoder().decode(v).trim();if(!t)return;log("RX "+t);$("ack").textContent=t; if(t==="DM2"){clearTimeout(handshakeTimer);dm2=true;message("DM2を検出しました。安全確認後、モーションを選んでください。");refresh();return;}if(t.startsWith("RUN:")&&session){session.confirmed=true;clearTimeout(session.startTimeout);runStatus("反復中","ACTIVE");if(!previewing)visualLoop(session.mode,session.mode!==5);}else if(t==="REST"&&session){stopVisual();runStatus("冷却休止","REST");}else if(t==="ACTIVE"&&session){runStatus("反復中","ACTIVE");visualLoop(session.mode,session.mode!==5);}else if(["DONE","STOPPED","WATCHDOG","DISCONNECTED"].includes(t)){clearSession();runStatus("停止",t);message(t==="WATCHDOG"?"通信が途切れ、実機側の停止処理が作動しました。":"実機から停止応答を受信しました。");}else if(t.startsWith("ERR:")){if(session){void emergencyStop("実機がコマンドを拒否しました: "+t);}else message("実機エラー: "+t,true);} }
+function localDisconnect(){clearTimeout(handshakeTimer);clearSession();ch=null;dm2=false;runStatus("停止","OFFLINE");message("BLE切断。旧スケッチの動作停止は保証できません。必要なら実機電源を切ってください。",true);log("DISCONNECTED");refresh();}
+async function handshake(){clearTimeout(handshakeTimer);dm2=false;refresh();$("ack").textContent="—";handshakeTimer=setTimeout(()=>{if(!dm2&&ready())message("接続は成功しましたがDM2応答がありません。旧スケッチのコマンドを確認するか、付属スケッチに書き換えてください。",true);},1700);try{await tx("HELLO");if(!dm2&&ch?.properties.read&&!ch.properties.notify&&!ch.properties.indicate){received(await ch.readValue());}}catch(e){clearTimeout(handshakeTimer);message(e.message,true);}}
+$("connect").onclick=async()=>{if(!navigator.bluetooth){message("Web Bluetoothが使えません。PC版Chrome/Edgeでファイルを開くか、localhostから開いてください。",true);return;}connecting=true;refresh();try{device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SERVICE]});device.addEventListener("gattserverdisconnected",localDisconnect);const server=await device.gatt.connect();const service=await server.getPrimaryService(SERVICE);ch=await service.getCharacteristic(UUID);if(ch.properties.notify||ch.properties.indicate){ch.addEventListener("characteristicvaluechanged",received);await ch.startNotifications();}log("CONNECTED "+(device.name||"BLE"));log("WRITE "+ch.properties.write+" / NO_RESPONSE "+ch.properties.writeWithoutResponse+" / NOTIFY "+ch.properties.notify);await handshake();}catch(e){if(device?.gatt?.connected)device.gatt.disconnect();localDisconnect();message("接続エラー: "+e.message,true);log("ERROR "+e.message);}finally{connecting=false;refresh();}};
+$("checkFw").onclick=handshake;
+async function emergencyStop(reason){const was=session||previewing;clearSession();runStatus("停止","STOP");if(!ready()){if(was)message(reason||"停止しました。");return;}try{const deadline=Date.now()+700;while(writing&&Date.now()<deadline)await new Promise(r=>setTimeout(r,30));if(writing)throw Error("送信が応答しません");await tx("STOP",!dm2&&$("newline").checked);if(reason)message(reason+"（停止コマンド送信）");else message("停止コマンド送信。実機の停止を確認してください。");}catch(e){message("停止送信失敗。実機電源を切ってください。 "+e.message,true);if(device?.gatt?.connected)device.gatt.disconnect();}}
+$("stop").onclick=()=>{if(!ready()){stopVisual();runStatus("停止","STANDBY");}else void emergencyStop();};
+$("disconnect").onclick=async()=>{await emergencyStop();if(device?.gatt?.connected)device.gatt.disconnect();localDisconnect();};
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=Number(b.dataset.m);document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("patternDisplay").textContent=labels[mode];if(previewing&&!session)visualLoop(mode,mode!==5);});
+$("safe").onchange=()=>{if(!$("safe").checked&&session)void emergencyStop("安全確認が解除されました。");refresh();};
+$("preview").onclick=()=>{if(session)return;if(previewing){stopVisual();runStatus("停止","STANDBY");message("プレビューを終了しました。");return;}runStatus("プレビュー","PREVIEW");visualLoop(mode,mode!==5);message("画面だけのプレビューです。BLEコマンドは送信していません。");};
+$("start").onclick=async()=>{if(!ready()||!dm2||!$("safe").checked||session)return;stopVisual();const seconds=mode===5?1:Number($("duration").value);const s={mode,seconds,deadline:Date.now()+seconds*1000,confirmed:false,timer:null,startTimeout:null};session=s;runStatus("応答待ち","WAIT");refresh();
+s.startTimeout=setTimeout(()=>{if(session===s&&!s.confirmed)void emergencyStop("動作開始の応答がありません。");},2000);
+try{await tx("RUN,"+mode+","+seconds);if(session!==s)return;s.timer=setInterval(async()=>{if(session!==s)return;const left=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));$("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(!left){void emergencyStop("設定時間が終了しました。");return;}if(!writing&&!pinging){pinging=true;try{await tx("PING");}catch(e){void emergencyStop("通信維持に失敗: "+e.message);}finally{pinging=false;}}},650);message("RUNコマンドを送信しました。RXの応答と実機の動きを確認してください。");}catch(e){void emergencyStop("開始エラー: "+e.message);}};
+$("sendManual").onclick=async()=>{const t=$("manual").value.trim();if(!t||!ready())return;if(dm2&&!["HELLO","STOP"].includes(t.toUpperCase())){message("DM2では安全確認付きの実機スタートを使用してください。",true);return;}try{await tx(t,$("newline").checked);message("旧コマンド送信。スケッチ側が解釈するか確認してください。");}catch(e){message(e.message,true);}};
+$("read").onclick=async()=>{try{received(await ch.readValue());}catch(e){message(e.message,true);}};
+$("clearLog").onclick=()=>{$("log").textContent="";};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&session)void emergencyStop("画面を離れたため停止しました。");});
+window.addEventListener("pagehide",()=>{if(device?.gatt?.connected)device.gatt.disconnect();});
+log("READY — BLE接続または画面プレビュー");refresh();
+</script>
+</body></html>
